@@ -1,0 +1,17 @@
+package com.roombooking.app.model;
+
+import jakarta.persistence.*;
+
+@Entity
+public class Feedback {
+
+    @Id
+    @GeneratedValue(strategy= GenerationType.AUTO)
+    private int id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private BookRecord bookRecord;
+
+    private String text;
+    private int rate;
+}
