@@ -1,18 +1,17 @@
-import Button from '@mui/material/Button';
-import { NumberField } from '@base-ui/react/number-field';
-import Container from '@mui/material/Container';
+import './style.css'
 
 function AddRoom() {
-    const style_main_div = { "width": "100%", "height" : "100px", "background-color" : "blue" } as React.CSSProperties;
 
     return (
         <>
-            <div style={style_main_div}>
-                 <Button variant="contained">Contained</Button>
-                 {
-                    // need react routing!
-                 }
+            <h1>Add a room</h1>
+
+            <div className="card">
             </div>
+
+            <p className="lower-text">
+               Add your damn room here you fella 
+            </p>
         </>
     );
 }
