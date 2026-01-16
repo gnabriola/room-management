@@ -1,9 +1,11 @@
 package com.roombooking.app.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 
 import java.util.List;
 
+@AllArgsConstructor
 @Entity
 public class Room {
 
@@ -16,9 +18,6 @@ public class Room {
     private int cost;
     private int floorNo;
     private int[] facilities;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    private Floor floor;
 
     @OneToMany(mappedBy = "room")
     private List<BookRecord> bookRecords;
