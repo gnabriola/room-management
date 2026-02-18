@@ -8,3 +8,9 @@ export const addRoom = async (formData : any) => {
   });
   return response.data;
 };
+
+export const getAllRooms = async () => {
+  
+  const response = await api.get('/rooms');
+  return response.data;
+};

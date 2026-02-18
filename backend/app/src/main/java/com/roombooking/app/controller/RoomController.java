@@ -1,19 +1,17 @@
 package com.roombooking.app.controller;
 
+import com.roombooking.app.dto.RoomDTO;
+import com.roombooking.app.model.Room;
 import com.roombooking.app.service.RoomService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
+import java.util.List;
 
 @RestController
 public class RoomController {
@@ -25,12 +23,17 @@ public class RoomController {
     public ResponseEntity<String> addRoom(
             @RequestParam("name") String name,
             @RequestParam("description") String description,
+            @RequestParam("capacity") int capacity,
             @RequestParam("cost") int cost,
             @RequestParam("floorNo") int floorNo,
             @RequestParam("facilities") String facilitiesJson,
             @RequestParam("image") MultipartFile imageFile) {
 
-        return service.addRoom(name, description, cost, floorNo, facilitiesJson, imageFile);
+        return service.addRoom(name, capacity, description, cost, floorNo, facilitiesJson, imageFile);
     }
 
+    @GetMapping("/rooms")
+    public ResponseEntity<List<RoomDTO>> getAllRooms() {
+        return service.getAllRooms();
+    }
 }

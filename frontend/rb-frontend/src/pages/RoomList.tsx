@@ -1,19 +1,109 @@
-import './style.css'
+import { useEffect, useState } from 'react';
+import { 
+  Container, Grid, Card, CardContent, CardMedia, 
+  Typography, Chip, Box, CircularProgress, Alert, 
+  Button, Divider 
+} from '@mui/material';
+import { getAllRooms } from '../services/roomService';
 
-function RoomList() {
+const RoomsPage = () => {
+  const [rooms, setRooms] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
+  useEffect(() => {
+    const fetchRooms = async () => {
+      try {
+        const data = await getAllRooms();
+        setRooms(data);
+      } catch (err) {
+        setError("Failed to load rooms. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchRooms();
+  }, []);
+
+  if (loading) {
     return (
-        <>
-            <h1>List all rooms</h1>
-
-            <div className="card">
-            </div>
-
-            <p className="lower-text">
-               You wanna bloody see the rooms, dont ya?
-            </p>
-        </>
+      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 10 }}>
+        <CircularProgress />
+      </Box>
     );
-}
+  }
 
-export default RoomList
+  if (error) {
+    return (
+      <Container sx={{ mt: 4 }}>
+        <Alert severity="error">{error}</Alert>
+      </Container>
+    );
+  }
+
+  return (
+    <Container sx={{ py: 8 }} maxWidth="lg">
+      <Typography variant="h3" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', mb: 6 }}>
+        Available Dormitory Rooms
+      </Typography>
+
+      <Grid container spacing={4}>
+        {rooms.map((room) => (
+          <Grid item key={room.id} xs={12} sm={6} md={4}>
+            <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', borderRadius: 4, transition: '0.3s', '&:hover': { boxShadow: 10 } }}>
+              {/* Fallback image if room has no image property */}
+              <CardMedia
+                component="img"
+                image={`http://localhost:8080/uploads/rooms/${room.name}.jpeg`}
+                alt={room.name}
+                height="200"
+              />
+              <CardContent sx={{ flexGrow: 1 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+                  <Typography variant="h5" component="h2" sx={{ fontWeight: 'bold' }}>
+                    {room.name}
+                  </Typography>
+                  <Chip 
+                    label={room.available ? "Available" : "Booked"} 
+                    color={room.available ? "success" : "error"} 
+                    size="small" 
+                  />
+                </Box>
+
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  Floor: {room.floorNo} • Capacity: {room.capacity} Persons
+                </Typography>
+
+                <Typography variant="body1" sx={{ mb: 2, height: '3em', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+                  {room.description}
+                </Typography>
+
+                <Divider sx={{ my: 2 }} />
+
+                <Typography variant="subtitle2" sx={{ mb: 1, color: 'text.secondary' }}>
+                  Facilities:
+                </Typography>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                  {room.facilityNames.map((facility) => (
+                    <Chip key={facility} label={facility} size="small" variant="outlined" />
+                  ))}
+                </Box>
+              </CardContent>
+
+              <Box sx={{ p: 2, pt: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Typography variant="h6" color="primary.main" sx={{ fontWeight: 'bold' }}>
+                  UAH {room.cost} <small style={{ fontSize: '0.6em', color: 'gray' }}>/ month</small>
+                </Typography>
+                <Button variant="contained" size="small" disabled={!room.available}>
+                  Book Now
+                </Button>
+              </Box>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
+    </Container>
+  );
+};
+
+export default RoomsPage;

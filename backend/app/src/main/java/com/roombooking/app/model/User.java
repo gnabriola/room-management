@@ -1,5 +1,6 @@
 package com.roombooking.app.model;
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,11 +12,12 @@ import java.util.List;
 @Setter
 @Getter
 @Entity
-@Table(name="systemuser")
+@Table(name="users")
 public class User {
 
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
+    @Column(name="user_id")
     private int id;
 
     private String username;
@@ -23,8 +25,15 @@ public class User {
     private int age;
     private Role role;
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
+    private List<Feedback> feedbacks;
+
     @ManyToMany(mappedBy = "guests")
     private List<BookRecord> bookRecords;
+
+    @Nullable
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private StudentProfile studentProfile;
 
     public static class Builder {
         private int id;
@@ -33,6 +42,8 @@ public class User {
         private int age;
         private Role role;
         private List<BookRecord> bookRecords;
+        private StudentProfile studentProfile;
+        private List<Feedback> feedbacks;
 
         public Builder id(int id) {
             this.id = id;
@@ -64,6 +75,16 @@ public class User {
             return this;
         }
 
+        public Builder studentProfile(StudentProfile studentProfile) {
+            this.studentProfile = studentProfile;
+            return this;
+        }
+
+        public Builder feedbacks(List<Feedback> feedbacks) {
+            this.feedbacks = feedbacks;
+            return this;
+        }
+
         public User build() {
             return new User(
                     this.id,
@@ -71,7 +92,9 @@ public class User {
                     this.password,
                     this.age,
                     this.role,
-                    this.bookRecords
+                    this.feedbacks,
+                    this.bookRecords,
+                    this.studentProfile
             );
         }
     }

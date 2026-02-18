@@ -2,10 +2,15 @@ package com.roombooking.app.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.List;
 
-@AllArgsConstructor
+@NoArgsConstructor
+@Setter
+@Getter
 @Entity
 public class Room {
 
@@ -14,13 +19,15 @@ public class Room {
     private int id;
 
     private String name;
+    private int capacity;
     private String description;
     private int cost;
     private int floorNo;
-    private int[] facilities;
+    private boolean isAvailable;
 
     @OneToMany(mappedBy = "room")
     private List<BookRecord> bookRecords;
 
-    private String[] imagePaths;
+    @ManyToMany(mappedBy = "rooms", cascade = CascadeType.ALL)
+    private List<Facility> facilities;
 }

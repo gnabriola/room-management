@@ -12,6 +12,7 @@ const FACILITY_NAMES = ["Kettle", "Iron Table", "Balcony", "Minibar", "WiFi", "A
 const AddRoom = () => {
   const [roomData, setRoomData] = useState({
     name: '',
+    capacity: 0,
     description: '',
     cost: 0,
     floorNo: 0,
@@ -44,18 +45,22 @@ const AddRoom = () => {
     // Prepare Multipart FormData for the backend
     const formData = new FormData();
     formData.append('name', roomData.name);
+    formData.append('capacity', String(roomData.capacity));
     formData.append('description', roomData.description);
     formData.append('cost', String(roomData.cost));
     formData.append('floorNo', String(roomData.floorNo));
     formData.append('facilities', JSON.stringify(facilitiesBinary));
     if (image) formData.append('image', image);
 
+
     try {
-      await addRoom(formData);
+      let response = await addRoom(formData);
+
       alert('Room added successfully!');
+      console.log(response);
     } catch (error) {
-      console.error(error);
-      alert('Failed to add room.');
+      alert("Failed to add a room");
+      console.log(error)
     }
   };
 
@@ -72,7 +77,10 @@ const AddRoom = () => {
                     <TextField fullWidth multiline rows={3} label="Description" name="description" onChange={handleInputChange} />
                 </Grid>
                 <Grid columns={6}>
-                    <TextField fullWidth type="number" label="Cost per Night" name="cost" onChange={handleInputChange} />
+                    <TextField fullWidth type="number" label="Capacity" name="capacity" onChange={handleInputChange} />
+                </Grid>
+                <Grid columns={6}>
+                    <TextField fullWidth type="number" label="Cost per Month" name="cost" onChange={handleInputChange} />
                 </Grid>
                 <Grid columns={6}>
                     <TextField fullWidth type="number" label="Floor Number" name="floorNo" onChange={handleInputChange} />

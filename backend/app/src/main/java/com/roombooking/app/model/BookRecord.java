@@ -12,6 +12,8 @@ public class BookRecord {
     @GeneratedValue(strategy= GenerationType.AUTO)
     private int id;
 
+    private BookStatus status;
+
     private LocalDateTime bookDate;
     private LocalDateTime dueDate;
 
