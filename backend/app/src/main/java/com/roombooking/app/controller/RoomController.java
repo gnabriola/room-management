@@ -5,6 +5,7 @@ import com.roombooking.app.model.Room;
 import com.roombooking.app.service.RoomService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -32,8 +33,27 @@ public class RoomController {
         return service.addRoom(name, capacity, description, cost, floorNo, facilitiesJson, imageFile);
     }
 
+
     @GetMapping("/rooms")
     public ResponseEntity<List<RoomDTO>> getAllRooms() {
         return service.getAllRooms();
     }
+
+    @PreAuthorize("hasRole('USER')")
+    @GetMapping("/hello/user")
+    public String helloUser() {
+        return "Hello, User!";
+    }
+
+    @GetMapping("/hello/admin")
+    public String helloAdmin() {
+        return "Hello, Admin!";
+    }
+
+    @GetMapping("/welcome")
+    public String welcome() {
+        return "Welcome!";
+    }
+
+
 }

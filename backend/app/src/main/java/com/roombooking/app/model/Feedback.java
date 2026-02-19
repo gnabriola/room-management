@@ -11,7 +11,7 @@ public class Feedback {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
-    private User user;
+    private StudentProfile student;
 
     @ManyToOne(fetch = FetchType.LAZY)
     private BookRecord bookRecord;

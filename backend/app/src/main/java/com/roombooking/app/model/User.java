@@ -4,11 +4,12 @@ import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
 
-@AllArgsConstructor
+@NoArgsConstructor
 @Setter
 @Getter
 @Entity
@@ -21,37 +22,30 @@ public class User {
     private int id;
 
     private String username;
+    private String fullName;
     private String password;
-    private int age;
     private Role role;
-
-    @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
-    private List<Feedback> feedbacks;
-
-    @ManyToMany(mappedBy = "guests")
-    private List<BookRecord> bookRecords;
 
     @Nullable
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private StudentProfile studentProfile;
 
+    @NoArgsConstructor
     public static class Builder {
-        private int id;
         private String username;
+        private String fullName;
         private String password;
-        private int age;
         private Role role;
-        private List<BookRecord> bookRecords;
         private StudentProfile studentProfile;
-        private List<Feedback> feedbacks;
 
-        public Builder id(int id) {
-            this.id = id;
-            return this;
-        }
 
         public Builder username(String username) {
             this.username = username;
+            return this;
+        }
+
+        public Builder fullName(String fullName) {
+            this.fullName = fullName;
             return this;
         }
 
@@ -60,18 +54,8 @@ public class User {
             return this;
         }
 
-        public Builder age(int age) {
-            this.age = age;
-            return this;
-        }
-
         public Builder role(Role role) {
             this.role = role;
-            return this;
-        }
-
-        public Builder bookRecords(List<BookRecord> bookRecords) {
-            this.bookRecords = bookRecords;
             return this;
         }
 
@@ -80,22 +64,16 @@ public class User {
             return this;
         }
 
-        public Builder feedbacks(List<Feedback> feedbacks) {
-            this.feedbacks = feedbacks;
-            return this;
-        }
-
         public User build() {
-            return new User(
-                    this.id,
-                    this.username,
-                    this.password,
-                    this.age,
-                    this.role,
-                    this.feedbacks,
-                    this.bookRecords,
-                    this.studentProfile
-            );
+            User user = new User();
+
+            user.setFullName(this.fullName);
+            user.setUsername(this.username);
+            user.setRole(this.role);
+            user.setPassword(this.password);
+            user.setStudentProfile(this.studentProfile);
+
+            return user;
         }
     }
 

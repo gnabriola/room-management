@@ -10,7 +10,7 @@ function App() {
       </div>
 
       <p className="lower-text">
-        dupsko
+        test text
       </p>
     </>
   )

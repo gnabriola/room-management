@@ -19,11 +19,11 @@ public class BookRecord {
 
     @ManyToMany
     @JoinTable(
-            name = "user_bookrecord",
+            name = "student_bookrecord",
             joinColumns = @JoinColumn(name = "bookrecord_id"),
-            inverseJoinColumns = @JoinColumn(name = "user_id")
+            inverseJoinColumns = @JoinColumn(name = "studentprofile_id")
     )
-    private List<User> guests;
+    private List<StudentProfile> guests;
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Room room;
