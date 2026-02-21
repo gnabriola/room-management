@@ -14,3 +14,8 @@ export const getAllRooms = async () => {
   const response = await api.get('/rooms');
   return response.data;
 };
+
+export const bookRoom = async (rid : any) => {
+  const response = await api.post('/book/room', { roomId : rid });
+  return response.data;
+}

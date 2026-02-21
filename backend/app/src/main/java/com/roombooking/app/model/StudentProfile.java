@@ -24,10 +24,10 @@ public class StudentProfile {
     private StudentDegree degree;
     private boolean isUniversityActive;
 
-    @OneToMany(mappedBy = "student", cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)
     private List<Feedback> feedbacks;
 
-    @ManyToMany(mappedBy = "guests")
+    @ManyToMany(mappedBy = "guests", cascade = CascadeType.ALL)
     private List<BookRecord> bookRecords;
 
     @OneToOne(fetch = FetchType.LAZY)

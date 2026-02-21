@@ -4,7 +4,7 @@ import {
   FormGroup, Typography, Box, Grid, Paper, Divider 
 } from '@mui/material';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
-import { addRoom } from '../services/roomService';
+import { addRoom } from '../../services/roomService';
 
 // The fixed order of facilities defined by your backend logic
 const FACILITY_NAMES = ["Kettle", "Iron Table", "Balcony", "Minibar", "WiFi", "Air Conditioning"];

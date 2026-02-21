@@ -4,5 +4,5 @@ public enum BookStatus {
     BOOKED,
     PAID,
     CANCELED,
-    COMPLETED
+    COMPLETED,
 }

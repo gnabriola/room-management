@@ -1,25 +1,28 @@
 import React, { useState } from 'react';
 import { 
-  Container, Paper, TextField, Button, Typography, Grid, 
-  MenuItem, FormControlLabel, Checkbox, Box, Divider, Alert
+  Container, Paper, TextField, Button, Typography, Grid, IconButton,
+  MenuItem, FormControlLabel, Checkbox, Box, Divider, Alert, InputAdornment
 } from '@mui/material';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
-import { registerStudent } from '../services/studentService';
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
+import { Link } from "react-router-dom";
+import { registerStudent } from '../../services/studentService';
 
-const Register = () => {
+const RegisterStudent = () => {
   const [formData, setFormData] = useState({
     username: '',
     password: '',
     fullName: '',
+    email: '',
     age: '',
-    role: 'STUDENT',
     faculty: '',
     yearOfStudy: '',
     averageGrade: '',
     degree: 'BACHELOR',
     isUniversityActive: false
   });
-
+  const [showPassword, setShowPassword] = useState(false);
   const [status, setStatus] = useState({ type: '', msg: '' });
 
   const handleChange = (e) => {
@@ -35,6 +38,7 @@ const Register = () => {
     try {
       await registerStudent(formData);
       setStatus({ type: 'success', msg: 'Registration successful!' });
+
     } catch (err) {
       setStatus({ type: 'error', msg: 'Registration failed. Check your data.' });
     }
@@ -57,7 +61,23 @@ const Register = () => {
               <TextField fullWidth label="Username" name="username" required onChange={handleChange} />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <TextField fullWidth label="Password" name="password" type="password" required onChange={handleChange} />
+              <TextField fullWidth label="Email" name="email" required onChange={handleChange} />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                fullWidth label="Password" name="password"
+                required onChange={handleChange} 
+                type={showPassword ? 'text' : 'password'}
+                InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              }}
+                />
             </Grid>
             <Grid item xs={12} sm={8}>
               <TextField fullWidth label="Full Name" name="fullName" required onChange={handleChange} />
@@ -100,10 +120,12 @@ const Register = () => {
               Create Account
             </Button>
           </Box>
+
+          <Link to="/login">Go to login page</Link>
         </form>
       </Paper>
     </Container>
   );
 };
 
-export default Register;
+export default RegisterStudent;

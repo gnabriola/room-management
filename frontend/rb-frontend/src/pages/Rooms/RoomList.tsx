@@ -4,12 +4,24 @@ import {
   Typography, Chip, Box, CircularProgress, Alert, 
   Button, Divider 
 } from '@mui/material';
-import { getAllRooms } from '../services/roomService';
+import { getAllRooms, bookRoom } from '../../services/roomService';
 
 const RoomsPage = () => {
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  const handleBooking = async (roomId) => {
+    try {
+      await bookRoom(roomId);
+      alert("Room booked successfully!");
+      
+      const updatedRooms = await getAllRooms();
+      setRooms(updatedRooms); 
+    } catch (error) {
+      alert("Booking failed. Perhaps it was already taken?");
+    }
+  };
 
   useEffect(() => {
     const fetchRooms = async () => {
@@ -94,7 +106,7 @@ const RoomsPage = () => {
                 <Typography variant="h6" color="primary.main" sx={{ fontWeight: 'bold' }}>
                   UAH {room.cost} <small style={{ fontSize: '0.6em', color: 'gray' }}>/ month</small>
                 </Typography>
-                <Button variant="contained" size="small" disabled={!room.available}>
+                <Button variant="contained" size="small" disabled={!room.available} onClick={() => handleBooking(room.id)}>
                   Book Now
                 </Button>
               </Box>

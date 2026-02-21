@@ -1,15 +1,14 @@
 package com.roombooking.app.controller;
 
+import com.roombooking.app.dto.BookDTO;
 import com.roombooking.app.dto.RoomDTO;
 import com.roombooking.app.model.Room;
 import com.roombooking.app.service.RoomService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
@@ -20,6 +19,7 @@ public class RoomController {
     @Autowired
     private RoomService service;
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/room")
     public ResponseEntity<String> addRoom(
             @RequestParam("name") String name,
@@ -33,27 +33,16 @@ public class RoomController {
         return service.addRoom(name, capacity, description, cost, floorNo, facilitiesJson, imageFile);
     }
 
-
+    @PreAuthorize("hasAnyRole('ADMIN','STUDENT')")
     @GetMapping("/rooms")
     public ResponseEntity<List<RoomDTO>> getAllRooms() {
         return service.getAllRooms();
     }
 
-    @PreAuthorize("hasRole('USER')")
-    @GetMapping("/hello/user")
-    public String helloUser() {
-        return "Hello, User!";
+    @PreAuthorize("hasRole('STUDENT')")
+    @PostMapping("/book/room")
+    public ResponseEntity<String> bookRoom(@RequestBody BookDTO bookDTO, Authentication authentication) {
+        return service.bookRoom(bookDTO.getRoomId(), authentication.getName());
     }
-
-    @GetMapping("/hello/admin")
-    public String helloAdmin() {
-        return "Hello, Admin!";
-    }
-
-    @GetMapping("/welcome")
-    public String welcome() {
-        return "Welcome!";
-    }
-
 
 }

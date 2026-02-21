@@ -23,6 +23,7 @@ public class User {
 
     private String username;
     private String fullName;
+    private String email;
     private String password;
     private Role role;
 
@@ -34,6 +35,7 @@ public class User {
     public static class Builder {
         private String username;
         private String fullName;
+        private String email;
         private String password;
         private Role role;
         private StudentProfile studentProfile;
@@ -46,6 +48,11 @@ public class User {
 
         public Builder fullName(String fullName) {
             this.fullName = fullName;
+            return this;
+        }
+
+        public Builder email(String email) {
+            this.email = email;
             return this;
         }
 
@@ -69,6 +76,7 @@ public class User {
 
             user.setFullName(this.fullName);
             user.setUsername(this.username);
+            user.setEmail(this.email);
             user.setRole(this.role);
             user.setPassword(this.password);
             user.setStudentProfile(this.studentProfile);

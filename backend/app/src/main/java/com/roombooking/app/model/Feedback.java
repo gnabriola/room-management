@@ -13,7 +13,7 @@ public class Feedback {
     @JoinColumn(name = "user_id")
     private StudentProfile student;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private BookRecord bookRecord;
 
     private String text;
