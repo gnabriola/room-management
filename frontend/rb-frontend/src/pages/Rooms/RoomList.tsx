@@ -2,14 +2,29 @@ import { useEffect, useState } from 'react';
 import { 
   Container, Grid, Card, CardContent, CardMedia, 
   Typography, Chip, Box, CircularProgress, Alert, 
-  Button, Divider 
+  Button, Divider, DialogTitle, Dialog, DialogActions, DialogContentText, DialogContent
 } from '@mui/material';
-import { getAllRooms, bookRoom } from '../../services/roomService';
+import { useNavigate } from 'react-router-dom';
+import { getAllRooms, bookRoom, deleteRoom } from '../../services/roomService';
+import { useAuth } from '../../context/AuthContext';
 
 const RoomsPage = () => {
+  const { user, setRoomTBE } = useAuth();
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const navigate = useNavigate();
+  const [openConfirm, setOpenConfirm] = useState(false);
+  const [selectedRoomId, setSelectedRoomId] = useState(0); // selected room to delete
+
+  const [deleteResponse, setDeleteResponse] = useState('');
+  const [deleteConfirm, setDeleteConfirm] = useState(false);
+
+  const userRoles = (user?.roles ?? []).map((role) =>
+    typeof role === "string" ? role : role.authority ?? ""
+  );
+  let isAdmin = userRoles.includes(`ROLE_ADMIN`) || user?.role === 'ADMIN';
+  let isStudent = !isAdmin;
 
   const handleBooking = async (roomId) => {
     try {
@@ -22,6 +37,27 @@ const RoomsPage = () => {
       alert("Booking failed. Perhaps it was already taken?");
     }
   };
+
+  const handleDeleteClick = (id : Number) => { // when clicked on delete button, set selected id of the room
+    setSelectedRoomId(id);                    // to be deleted and open the dialog window (setOpenConfirm(true))
+    setOpenConfirm(true);
+  };
+
+  const handleDeleteConfirmed = async () => {
+    try {
+      const response = await deleteRoom(selectedRoomId);
+      setOpenConfirm(false);
+
+      setDeleteResponse(response);
+      setDeleteConfirm(true);
+
+      const allRooms = await getAllRooms();
+      setRooms(allRooms);
+    } catch (err) {
+      setError("Failed to delete the room.");
+    }
+  };
+
 
   useEffect(() => {
     const fetchRooms = async () => {
@@ -106,14 +142,59 @@ const RoomsPage = () => {
                 <Typography variant="h6" color="primary.main" sx={{ fontWeight: 'bold' }}>
                   UAH {room.cost} <small style={{ fontSize: '0.6em', color: 'gray' }}>/ month</small>
                 </Typography>
-                <Button variant="contained" size="small" disabled={!room.available} onClick={() => handleBooking(room.id)}>
+
+                {isStudent && <Button variant="contained" size="small" disabled={!room.available} onClick={() => handleBooking(room.id)}>
                   Book Now
-                </Button>
+                </Button>}
+
+                {isAdmin && <Button variant="contained" color="secondary" size="small" onClick={() => {
+                  setRoomTBE(room.id);
+                  navigate("/room/edit");
+                }}>
+                  Edit a room info
+                </Button>}
+
+                {isAdmin && <Button variant="contained" color="error" size="small" onClick={() => handleDeleteClick(room.id)}>
+                  Delete a room
+                </Button>}
               </Box>
             </Card>
           </Grid>
         ))}
       </Grid>
+
+      <Button color="secondary" sx={{ mt: 8 }} onClick={() => {
+        navigate("/");
+      }}>
+        Go to main page
+      </Button>
+
+      <Dialog open={openConfirm} onClose={() => setOpenConfirm(false)}>
+        <DialogTitle>Delete the room?</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            Do you really want to delete the room? This action might be irreversible.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpenConfirm(false)}>Cancel</Button>
+          <Button onClick={handleDeleteConfirmed} color="error">
+            Yes, I know
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog open={deleteConfirm} onClose={() => setDeleteConfirm(false)}>
+        <DialogTitle>Deleting the room</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            {deleteResponse}
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setDeleteConfirm(false)}>Ok</Button>
+        </DialogActions>
+      </Dialog>
     </Container>
   );
 };

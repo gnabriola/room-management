@@ -31,7 +31,7 @@ public class BookRecord {
     )
     private List<StudentProfile> guests;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private Room room;
 
     @OneToMany(mappedBy = "bookRecord")

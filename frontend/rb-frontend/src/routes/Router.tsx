@@ -6,6 +6,8 @@ import RegisterAdmin from '../pages/Users/RegisterAdmin.tsx'
 import LoginPage from '../pages/Users/Login.tsx'
 import Unauthorized from '../pages/Users/Unauthorized.tsx'
 import ProtectedRoute from "./ProtectedRoute.tsx";
+import BookingsPage from "../pages/Users/BookingsPage.tsx"
+import EditRoom from "../pages/Rooms/EditRoom.tsx";
 import App from '../App.tsx'
 
 function Router() {
@@ -44,6 +46,24 @@ function Router() {
             />
 
             <Route path="/unauthorized" element={<Unauthorized />} />
+
+            <Route
+                path="/bookings" 
+                element={
+                    <ProtectedRoute requiredRole="STUDENT">
+                        <BookingsPage />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/room/edit" 
+                element={
+                    <ProtectedRoute requiredRole="ADMIN">
+                        <EditRoom />
+                    </ProtectedRoute>
+                }
+            />
         </Routes>
     );
 }

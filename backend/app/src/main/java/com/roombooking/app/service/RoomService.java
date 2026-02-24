@@ -17,7 +17,9 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -39,7 +41,7 @@ public class RoomService {
                                           int floorNo,
                                           String facilitiesJson,
                                           MultipartFile imageFile) {
-        List<Facility> facilityList;
+        Set<Facility> facilitySet;
         try {
             String uploadDir = "./uploads/rooms/";
             File directory = new File(uploadDir);
@@ -61,8 +63,8 @@ public class RoomService {
             roomToSave.setAvailable(true);
             roomToSave.setBookRecords(new ArrayList<BookRecord>());
 
-            facilityList = facilityService.handleFacilities(facilitiesJson, roomToSave);
-            roomToSave.setFacilities(facilityList);
+            facilitySet = facilityService.handleFacilities(facilitiesJson, roomToSave);
+            roomToSave.setFacilities(facilitySet);
 
             roomRepo.save(roomToSave);
 
@@ -127,4 +129,64 @@ public class RoomService {
         }
     }
 
+    public ResponseEntity<RoomDTO> getRoomById(int id) {
+        try {
+            Room room = roomRepo.findById(id).orElseThrow(() -> new NullPointerException("Room not found"));
+            RoomDTO roomDTO = new RoomDTO(room);
+
+            return ResponseEntity.ok(roomDTO);
+        }
+        catch (Exception e) {
+            System.out.println(e.getMessage());
+            return ResponseEntity.status(500).body(new RoomDTO());
+        }
+    }
+
+    public ResponseEntity<String> updateRoomById(RoomDTO roomDTO, String facilities) {
+        try {
+            Room room = roomRepo.findById(roomDTO.getId())
+                    .orElseThrow(() -> new NullPointerException("Room not found"));
+            System.out.println(roomDTO);
+            System.out.println(facilities);
+
+            room.setName(roomDTO.getName());
+            room.setDescription(roomDTO.getDescription());
+            room.setCost(roomDTO.getCost());
+            room.setFloorNo(roomDTO.getFloorNo());
+            room.setCapacity(roomDTO.getCapacity());
+
+            room.getFacilities().forEach((f) -> {
+                f.getRooms().remove(room);
+            });
+
+            Set<Facility> facilityObjects = facilityService.getFacilitiesFromJsonString(facilities, room);
+            room.setFacilities(facilityObjects);
+
+            roomRepo.save(room);
+
+            return ResponseEntity.ok("Room successfully updated");
+        }
+        catch (Exception e) {
+            System.out.println(e.getMessage());
+            return ResponseEntity.status(500).body("Error while updating the room: " + e.getMessage());
+        }
+    }
+
+    public ResponseEntity<String> deleteRoom(int roomId) {
+        try {
+            Room room = roomRepo.findById(roomId)
+                    .orElseThrow(() -> new NullPointerException("Room not found"));
+
+            room.getFacilities().forEach(f -> f.getRooms().remove(room));
+            //room.getBookRecords().forEach(b -> b.setRoom(null));
+
+            roomRepo.delete(room);
+
+            return ResponseEntity.ok("Room successfully deleted!");
+        }
+        catch (Exception e) {
+            System.out.println(e.getMessage());
+            return ResponseEntity.status(500).body("Error while deleting the room: " + e.getMessage());
+        }
+    }
 }

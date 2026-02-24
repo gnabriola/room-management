@@ -3,6 +3,7 @@ package com.roombooking.app.dto;
 import com.roombooking.app.model.Facility;
 import com.roombooking.app.model.Room;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.stream.Collectors;
 
 @Getter
 @Setter
+@NoArgsConstructor
 public class RoomDTO {
     private int id;
     private String name;

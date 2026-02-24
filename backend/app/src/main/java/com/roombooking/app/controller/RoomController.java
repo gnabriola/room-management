@@ -45,4 +45,22 @@ public class RoomController {
         return service.bookRoom(bookDTO.getRoomId(), authentication.getName());
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/room")
+    public ResponseEntity<RoomDTO> getRoomById(@RequestParam("id") int id) {
+        return service.getRoomById(id);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("/room")
+    public ResponseEntity<String> updateRoomById(@RequestBody RoomDTO roomDTO, @RequestParam("facilities") String facilities) {
+        return service.updateRoomById(roomDTO, facilities);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @DeleteMapping("/room")
+    public ResponseEntity<String> deleteRoom(@RequestParam("roomId") int roomId) {
+        return service.deleteRoom(roomId);
+    }
+
 }
