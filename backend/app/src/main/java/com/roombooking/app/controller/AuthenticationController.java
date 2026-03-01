@@ -30,6 +30,7 @@ public class AuthenticationController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
 
+        // throws Exception if authentication fails
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getUsername(),
@@ -37,6 +38,7 @@ public class AuthenticationController {
                 )
         );
 
+        // the next code executes only if authentication succeeded
         String jwt = jwtService.generateToken(request.getUsername());
 
         ResponseCookie cookie = ResponseCookie.from("jwt", jwt)
