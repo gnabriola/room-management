@@ -104,7 +104,7 @@ const RoomsPage = () => {
               {/* Fallback image if room has no image property */}
               <CardMedia
                 component="img"
-                image={`http://localhost:8080/uploads/rooms/${room.name}.jpeg`}
+                image={`http://localhost:8080/uploads/rooms/${room.name}.jpeg`}1
                 alt={room.name}
                 height="200"
               />
