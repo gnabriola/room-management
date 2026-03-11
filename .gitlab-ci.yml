@@ -1,0 +1,58 @@
+# .gitlab-ci.yml (place in your project root)
+
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+# Cache Maven dependencies between jobs (speeds up builds)
+cache:
+  paths:
+    - .m2/repository/
+
+# ── STAGE 1: Build ────────────────────────────────────────
+build-job:
+  stage: build
+  image: maven:3.9-eclipse-temurin-21   # Docker image with Java + Maven
+  script:
+    - mvn clean package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar                     # Pass the JAR to next stages
+    expire_in: 1 hour
+
+# ── STAGE 2: Test ─────────────────────────────────────────
+unit-tests:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - mvn test
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/TEST-*.xml   # GitLab shows test results in UI
+
+integration-tests:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  services:
+    - postgres:15                        # Spin up a DB for integration tests
+  variables:
+    POSTGRES_DB: roombooking_test
+    POSTGRES_USER: testuser
+    POSTGRES_PASSWORD: testpass
+  script:
+    - mvn verify -Pintegration-tests
+
+# ── STAGE 3: Deploy ───────────────────────────────────────
+deploy-staging:
+  stage: deploy
+  script:
+    - echo "Deploy to staging server..."
+    # e.g. scp target/*.jar user@yourserver:/app/
+    # or use Docker, Kubernetes, etc.
+  only:
+    - main                              # Only deploy when merging to main
