@@ -6,7 +6,7 @@ import {
 } from '@mui/material';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { getRoomById, updateRoom } from '../../services/roomService';
-import { useAuth } from '../../context/AuthContext';
+import { useRoomContext } from '../../context/RoomContext';
 import { useNavigate } from 'react-router-dom';
 
 // The fixed order of facilities defined by your backend logic
@@ -22,7 +22,7 @@ const EditRoom = () => {
     floorNo: 0,
     image: null,
   });
-  const { roomEdited } = useAuth();
+  const { roomEdited } = useRoomContext();
   const [loading, setLoading] = useState(true);
   const [openConfirm, setOpenConfirm] = useState(false);
   const [successfulOperation, setSuccessfulOperation] = useState(false);
@@ -31,7 +31,7 @@ const EditRoom = () => {
   useEffect(() => {
     const fetchRoom = async () => {
         setLoading(true);
-        const roomOld = await getRoomById(roomEdited);
+        const roomOld = await getRoomById(roomEdited.id);
 
         setRoomData({...roomData,
             id: roomOld.id,

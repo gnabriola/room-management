@@ -7,9 +7,11 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { getAllRooms, bookRoom, deleteRoom } from '../../services/roomService';
 import { useAuth } from '../../context/AuthContext';
+import { useRoomContext } from '../../context/RoomContext';
 
 const RoomsPage = () => {
-  const { user, setRoomTBE } = useAuth();
+  const { user } = useAuth();
+  const { setRoomTBE } = useRoomContext();
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -151,7 +153,7 @@ const RoomsPage = () => {
                   setRoomTBE(room.id);
                   navigate("/room/edit");
                 }}>
-                  Edit a room info
+                  Edit room info
                 </Button>}
 
                 {isAdmin && <Button variant="contained" color="error" size="small" onClick={() => handleDeleteClick(room.id)}>
