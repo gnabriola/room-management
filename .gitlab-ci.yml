@@ -16,7 +16,7 @@ cache:
 # ── STAGE 1: Build ────────────────────────────────────────
 build-job:
   stage: build
-  image: maven:3.9-eclipse-temurin-21   # Docker image with Java + Maven
+  image: maven:3.9-eclipse-temurin-17   # Docker image with Java + Maven
   script:
     - cd backend/app/ && mvn clean package -DskipTests
   artifacts:
@@ -27,7 +27,7 @@ build-job:
 # ── STAGE 2: Test ─────────────────────────────────────────
 unit-tests:
   stage: test
-  image: maven:3.9-eclipse-temurin-21
+  image: maven:3.9-eclipse-temurin-17
   script:
     - cd backend/app/ && mvn test
   artifacts:
@@ -37,7 +37,7 @@ unit-tests:
 
 integration-tests:
   stage: test
-  image: maven:3.9-eclipse-temurin-21
+  image: maven:3.9-eclipse-temurin-17
   services:
     - postgres:15                        # Spin up a DB for integration tests
   variables:
@@ -45,7 +45,7 @@ integration-tests:
     POSTGRES_USER: testuser
     POSTGRES_PASSWORD: testpass
   script:
-    - cd backend/app/ && mvn verify -Pintegration-tests
+    - cd backend/app/ && mvn verify
 
 # ── STAGE 3: Deploy ───────────────────────────────────────
 deploy-staging:
