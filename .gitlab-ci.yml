@@ -41,8 +41,8 @@ integration-tests:
   services:
     - postgres:15                        # Spin up a DB for integration tests
   variables:
-    POSTGRES_DB: roombooking_test
-    POSTGRES_USER: testuser
-    POSTGRES_PASSWORD: testpass
+    POSTGRES_DB: "roombooking_test"
+    POSTGRES_USER: "testuser"
+    POSTGRES_PASSWORD: "testpass"
   script:
     - cd backend/app/ && mvn verify
