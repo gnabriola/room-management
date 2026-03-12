@@ -7,6 +7,14 @@ stages:
 
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  POSTGRES_DB: "roombooking_test"
+  POSTGRES_USER: "testuser"
+  POSTGRES_PASSWORD: "testpass"
+  POSTGRES_HOST_AUTH_METHOD: "trust"
+
+default:
+  services:
+    - postgres:15
 
 # Cache Maven dependencies between jobs (speeds up builds)
 cache:
@@ -38,11 +46,5 @@ unit-tests:
 integration-tests:
   stage: test
   image: maven:3.9-eclipse-temurin-17
-  services:
-    - postgres:15                        # Spin up a DB for integration tests
-  variables:
-    POSTGRES_DB: "roombooking_test"
-    POSTGRES_USER: "testuser"
-    POSTGRES_PASSWORD: "testpass"
   script:
     - cd backend/app/ && mvn verify
