@@ -21,7 +21,7 @@ build-job:
     - cd backend/app/ && mvn clean package -DskipTests
   artifacts:
     paths:
-      - target/*.jar                     # Pass the JAR to next stages
+      - backend/app/target/*.jar                     # Pass the JAR to next stages
     expire_in: 1 hour
 
 # ── STAGE 2: Test ─────────────────────────────────────────
@@ -33,7 +33,7 @@ unit-tests:
   artifacts:
     when: always
     reports:
-      junit: target/surefire-reports/TEST-*.xml   # GitLab shows test results in UI
+      junit: backend/app/target/surefire-reports/TEST-*.xml   # GitLab shows test results in UI
 
 integration-tests:
   stage: test
@@ -45,7 +45,7 @@ integration-tests:
     POSTGRES_USER: testuser
     POSTGRES_PASSWORD: testpass
   script:
-    - mvn verify -Pintegration-tests
+    - cd backend/app/ && mvn verify -Pintegration-tests
 
 # ── STAGE 3: Deploy ───────────────────────────────────────
 deploy-staging:
