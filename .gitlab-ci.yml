@@ -11,6 +11,7 @@ variables:
   POSTGRES_USER: "testuser"
   POSTGRES_PASSWORD: "testpass"
   POSTGRES_HOST_AUTH_METHOD: "trust"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/roombooking_test"
 
 default:
   services:
