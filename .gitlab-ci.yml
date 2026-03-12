@@ -18,7 +18,7 @@ build-job:
   stage: build
   image: maven:3.9-eclipse-temurin-21   # Docker image with Java + Maven
   script:
-    - mvn clean package -DskipTests
+    - cd backend/app/ && mvn clean package -DskipTests
   artifacts:
     paths:
       - target/*.jar                     # Pass the JAR to next stages
@@ -29,7 +29,7 @@ unit-tests:
   stage: test
   image: maven:3.9-eclipse-temurin-21
   script:
-    - mvn test
+    - cd backend/app/ && mvn test
   artifacts:
     when: always
     reports:
