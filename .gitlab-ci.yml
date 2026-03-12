@@ -3,7 +3,7 @@
 stages:
   - build
   - test
-  - deploy
+
 
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
@@ -21,7 +21,7 @@ build-job:
     - cd backend/app/ && mvn clean package -DskipTests
   artifacts:
     paths:
-      - backend/app/target/*.jar                     # Pass the JAR to next stages
+      - **/target/*.jar                     # Pass the JAR to next stages
     expire_in: 1 hour
 
 # ── STAGE 2: Test ─────────────────────────────────────────
@@ -33,7 +33,7 @@ unit-tests:
   artifacts:
     when: always
     reports:
-      junit: backend/app/target/surefire-reports/TEST-*.xml   # GitLab shows test results in UI
+      junit: **/target/surefire-reports/TEST-*.xml   # GitLab shows test results in UI
 
 integration-tests:
   stage: test
@@ -46,13 +46,3 @@ integration-tests:
     POSTGRES_PASSWORD: testpass
   script:
     - cd backend/app/ && mvn verify
-
-# ── STAGE 3: Deploy ───────────────────────────────────────
-deploy-staging:
-  stage: deploy
-  script:
-    - echo "Deploy to staging server..."
-    # e.g. scp target/*.jar user@yourserver:/app/
-    # or use Docker, Kubernetes, etc.
-  only:
-    - main                              # Only deploy when merging to main
