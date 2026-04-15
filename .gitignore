@@ -1,4 +1,0 @@
-**/uploads
-note.txt
-.gitlab-ci.yml
-backend/app/src/main/resources/*.properties
