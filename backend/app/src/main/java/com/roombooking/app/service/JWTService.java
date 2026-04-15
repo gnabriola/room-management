@@ -16,7 +16,7 @@ public class JWTService {
     @Autowired
     private UserRepo userRepo;
 
-    private final String SECRET_KEY = "lfikdjsklfjsdfjsl893892##$%$%$%kjfjkf";
+    private final String SECRET_KEY = "lfikdjsklfjsdfjsl893892##$%$%$%kjfjkf";   // defining a secret key
 
     public String generateToken(String username) {
         return Jwts.builder()
